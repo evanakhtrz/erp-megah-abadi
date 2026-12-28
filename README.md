@@ -16,3 +16,4 @@ Interactive web ERP prototype designed from **Business Process Blueprint ERP —
   - Goods Receipt (ref. PO/SPK) with over-receipt guard, automatic Serial/Lot generation (`LOT-YYMMDD-xx`), and printable SVG Barcode Labels
   - Goods Issue to SPK reservations & serial-based Stock Opname
   - 5-step End-to-End SPK Traceability timeline & PPIC Material Group forecast analytics
+  - RBAC User Switcher & centralized **Pengguna, Pelanggan & Vendor** management (Pemilik Toko, Admin HO, Vendor, Pelanggan, Staf Gudang, Event, Finance) with automatic actor logging across approvals & stock movements
