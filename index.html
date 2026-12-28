@@ -218,32 +218,32 @@ button { cursor: pointer; }
 .nav-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 6px;
 }
-.nav-group { margin-bottom: 9px; }
+.nav-group { margin-bottom: 5px; }
 .nav-group-label {
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--sidebar-muted);
-  padding: 5px 10px 4px;
+  padding: 4px 10px 3px;
 }
 .nav-item {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 6.5px 10px;
+  padding: 5px 10px;
   border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--sidebar-text);
-  font-size: 12.6px;
+  font-size: 12.4px;
   font-weight: 450;
   text-align: left;
   transition: background 0.15s ease, color 0.15s ease;
-  margin-bottom: 1.5px;
+  margin-bottom: 1px;
   position: relative;
 }
 .nav-item:hover {
@@ -259,13 +259,13 @@ button { cursor: pointer; }
   content: "";
   position: absolute;
   left: -12px;
-  top: 8px;
-  bottom: 8px;
+  top: 7px;
+  bottom: 7px;
   width: 3px;
   border-radius: 0 3px 3px 0;
   background: #DFBE7F;
 }
-.nav-item svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.85; }
+.nav-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
 .nav-item.active svg { opacity: 1; color: #DFBE7F; }
 .nav-badge {
   margin-left: auto;
@@ -283,33 +283,94 @@ button { cursor: pointer; }
 }
 
 .sidebar-footer {
-  padding: 12px 16px;
+  padding: 9px 12px 10px;
   border-top: 1px solid var(--sidebar-border);
   font-size: 11px;
   color: var(--sidebar-muted);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .user-card {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+.user-card.interactive {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 6px 8px;
+  gap: 8px;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.user-card.interactive:hover {
+  background: rgba(196, 159, 92, 0.14);
+  border-color: rgba(212, 180, 117, 0.36);
+}
+.user-switch-hint {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--sidebar-active-text);
+  background: rgba(212, 180, 117, 0.16);
+  border: 1px solid rgba(212, 180, 117, 0.25);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.user-switch-hint svg { width: 13px; height: 13px; }
 .avatar {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 99px;
   background: linear-gradient(135deg, #C8A462, #8B692D);
   color: #FFFFFF;
   font-weight: 600;
-  font-size: 12px;
+  font-size: 11px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
-.user-name { font-size: 12.5px; color: #EFECE5; font-weight: 500; line-height: 1.2; }
-.user-role { font-size: 11px; color: var(--sidebar-muted); }
+.table-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 11px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+.table-avatar.tone-gold { background: linear-gradient(135deg, #C8A462, #8B692D); }
+.table-avatar.tone-primary { background: linear-gradient(135deg, #2B6257, #173630); }
+.table-avatar.tone-info { background: linear-gradient(135deg, #4B7FA6, #2D5A7B); }
+.table-avatar.tone-warning { background: linear-gradient(135deg, #C98B2B, #9F6818); }
+.table-avatar.tone-neutral { background: linear-gradient(135deg, #6C7B76, #4E5D58); }
+.badge-primary { background: var(--primary-soft); border-color: rgba(30, 68, 61, 0.24); color: var(--primary); }
+[data-theme="dark"] .badge-primary { border-color: rgba(88, 184, 148, 0.28); color: #8CD2B8; }
+.user-picker-list { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; }
+.user-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.user-picker-item:hover { background: var(--surface-hover); border-color: var(--gold-border); }
+.user-picker-item.active { background: var(--gold-soft); border-color: var(--gold); }
+.user-name { font-size: 11.8px; color: #EFECE5; font-weight: 550; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 10.5px; color: var(--sidebar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Main column */
 .main {
@@ -1164,13 +1225,14 @@ table.tbl {
     <nav class="nav-scroll" id="navMenu"></nav>
 
     <div class="sidebar-footer">
-      <div class="user-card">
-        <div class="avatar">CA</div>
+      <button type="button" class="user-card interactive" id="sidebarUserCard" onclick="openUserSwitcherModal()" title="Klik untuk ganti pengguna aktif (Simulasi Peran / RBAC)">
+        <div class="avatar" id="sidebarUserAvatar">CA</div>
         <div style="min-width:0">
-          <div class="user-name">Chevan Akhtarrizky</div>
-          <div class="user-role">Lead BPR · Admin HO</div>
+          <div class="user-name" id="sidebarUserName">Chevan Akhtarrizky</div>
+          <div class="user-role" id="sidebarUserRole">Lead BPR · Admin HO</div>
         </div>
-      </div>
+        <span class="user-switch-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
       <div style="display:flex;justify-content:space-between;opacity:.85;font-size:10.5px;border-top:1px solid var(--sidebar-border);padding-top:8px;">
         <span>Kelompok 2 · TI-47-02</span>
         <span>SD · MM · FI · PP</span>
@@ -1270,7 +1332,8 @@ const ICONS = {
   gem: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12l4 6-10 12L2 9l4-6z" stroke-linejoin="round"/><path d="M2 9h20M12 21L8 9M12 21l4-12" opacity=".65"/></svg>`,
   clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>`,
   moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linejoin="round"/></svg>`,
-  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/></svg>`
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/></svg>`,
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke-linecap="round"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round"/></svg>`
 };
 
 function jewelrySvg(category, kadar) {
@@ -1322,8 +1385,10 @@ function renderBarcodeSVG(code, height = 44) {
 const STATE = {
   activeView: 'dashboard',
   activeLocation: 'HO-01',
+  activeUserId: 'USR-001',
   theme: 'light',
   masterTab: 'material',
+  userFilterRole: 'ALL',
   orderFilter: 'ALL',
   invFilterType: 'ALL',
   invFilterLoc: 'ALL',
@@ -1340,6 +1405,9 @@ const STATE = {
   billingCounter: 882,
   stoCounter: 52,
   grCounter: 412,
+  userCounter: 9,
+  custCounter: 7,
+  vendorCounter: 6,
   rules: {
     maxDiscountAutoPct: 5,
     taxPct: 1.1, // PPN emas perhiasan (configurable Tabel VI.5)
@@ -1384,23 +1452,39 @@ const STATE = {
     { id: 'PRC-05', materialId: 'SC-RAN-750-0021', basis: 'gram', harga: 1120000, ongkosBuat: 150000, hargaBatu: 0, validFrom: '2026-12-28', validTo: '2027-01-31' }
   ],
 
+  users: [
+    { id: 'USR-001', name: 'Chevan Akhtarrizky', role: 'Admin HO', title: 'Lead BPR · Admin HO', locationId: 'HO-01', email: 'chevan@megahabadi.id', phone: '0812-2000-0101', status: 'Aktif', scope: 'Konfigurasi, Master Data & Semua Modul' },
+    { id: 'USR-002', name: 'Juan Hase Situmorang', role: 'Pemilik Toko', title: 'Owner · Executive Approver', locationId: 'HO-01', email: 'juan.situmorang@megahabadi.id', phone: '0812-7788-9901', status: 'Aktif', scope: 'Semua Modul, Approval Diskon/Kredit, Harga & Opname', refId: 'CUST-005' },
+    { id: 'USR-003', name: 'Alfito Pradipta Pasha', role: 'Vendor', title: 'Mitra Pemasok · CV Pasha Permata', locationId: 'GDG-01', email: 'alfito.pasha@pashapermata.id', phone: '0813-6655-4432', status: 'Aktif', scope: 'Portal Vendor, Monitoring PO & Pengiriman GR', refId: 'VND-04' },
+    { id: 'USR-004', name: 'Budi Santoso', role: 'Staf Gudang', title: 'Kepala Gudang & Stock Opname', locationId: 'GDG-01', email: 'budi.santoso@megahabadi.id', phone: '0812-3344-5501', status: 'Aktif', scope: 'GR, GI ke SPK, Mutasi STO & Opname' },
+    { id: 'USR-005', name: 'Sinta Maharani', role: 'Staf Event', title: 'PIC Pameran & Kasir Event', locationId: 'EVT-04', email: 'sinta.maharani@megahabadi.id', phone: '0815-8899-2211', status: 'Aktif', scope: 'POS Event & Scan Terima STO' },
+    { id: 'USR-006', name: 'Dewi Anggraini', role: 'Finance (AR)', title: 'Billing & Account Receivable', locationId: 'HO-01', email: 'dewi.anggraini@megahabadi.id', phone: '0812-5566-7788', status: 'Aktif', scope: 'Billing, Clearing AR, Penagihan & Audit' },
+    { id: 'USR-007', name: 'Nadia Kusuma', role: 'Pelanggan', title: 'Pelanggan Retail VIP', locationId: 'HO-01', email: 'nadia.kusuma@gmail.com', phone: '0812-3456-7890', status: 'Aktif', scope: 'Riwayat SO, Tagihan & Sertifikat Serial', refId: 'CUST-001' },
+    { id: 'USR-008', name: 'Raka Pratama', role: 'Pelanggan', title: 'Pelanggan Retail Walk-In', locationId: 'CBG-02', email: 'raka.pratama@gmail.com', phone: '0856-1122-9900', status: 'Aktif', scope: 'Riwayat SO & Cek Status Pesanan', refId: 'CUST-004' }
+  ],
+
   customers: [
     { id: 'CUST-001', name: 'Nadia Kusuma', type: 'Retail VIP', phone: '0812-3456-7890', creditLimit: 50000000, termin: 0, currentAr: 0 },
     { id: 'CUST-002', name: 'Toko Emas Surya Jaya', type: 'Reseller / Grosir', phone: '0811-2233-4455', creditLimit: 120000000, termin: 30, currentAr: 48500000 },
     { id: 'CUST-003', name: 'Butik Permata Lestari', type: 'Reseller / Grosir', phone: '0813-9988-7766', creditLimit: 40000000, termin: 14, currentAr: 32500000 },
-    { id: 'CUST-004', name: 'Raka Pratama', type: 'Retail Walk-In', phone: '0856-1122-9900', creditLimit: 25000000, termin: 0, currentAr: 0 }
+    { id: 'CUST-004', name: 'Raka Pratama', type: 'Retail Walk-In', phone: '0856-1122-9900', creditLimit: 25000000, termin: 0, currentAr: 0 },
+    { id: 'CUST-005', name: 'Juan Hase Situmorang', type: 'Pemilik Toko / Mitra', phone: '0812-7788-9901', creditLimit: 150000000, termin: 30, currentAr: 0 },
+    { id: 'CUST-006', name: 'Alfito Pradipta Pasha', type: 'Retail VIP', phone: '0813-6655-4432', creditLimit: 75000000, termin: 14, currentAr: 0 }
   ],
 
   vendors: [
     { id: 'VND-01', name: 'PT Antam Logam Mulia', contact: '021-789-1234', supply: 'Emas Murni 999' },
     { id: 'VND-02', name: 'CV Cahaya Berlian Antwerp', contact: '021-570-8899', supply: 'Batu Permata & Berlian' },
-    { id: 'VND-03', name: 'PT Kimia Lapis Presisi', contact: '022-420-3311', supply: 'Krum Rhodium & Consumables' }
+    { id: 'VND-03', name: 'PT Kimia Lapis Presisi', contact: '022-420-3311', supply: 'Krum Rhodium & Consumables' },
+    { id: 'VND-04', name: 'Alfito Pradipta Pasha', company: 'CV Pasha Permata', contact: '0813-6655-4432', supply: 'Emas 750 & Berlian Custom' },
+    { id: 'VND-05', name: 'Juan Hase Situmorang', company: 'Koleksi Emas Situmorang', contact: '0812-7788-9901', supply: 'Konsinyasi Perhiasan & Buyback' }
   ],
 
   purchaseOrders: [
     { poNo: 'PO-2612-081', vendorId: 'VND-01', materialId: 'RM-EMS-999-0001', qtyOrder: 5, qtyReceived: 3, weightOrder: 500, dueDate: '2026-12-30', status: 'Parsial' },
     { poNo: 'PO-2612-084', vendorId: 'VND-02', materialId: 'RM-BTU-DIA-0005', qtyOrder: 20, qtyReceived: 12, weightOrder: 2.0, dueDate: '2026-12-29', status: 'Parsial' },
-    { poNo: 'PO-2612-087', vendorId: 'VND-03', materialId: 'RM-KRM-RHD-0003', qtyOrder: 10, qtyReceived: 10, weightOrder: 500, dueDate: '2026-12-26', status: 'Selesai' }
+    { poNo: 'PO-2612-087', vendorId: 'VND-03', materialId: 'RM-KRM-RHD-0003', qtyOrder: 10, qtyReceived: 10, weightOrder: 500, dueDate: '2026-12-26', status: 'Selesai' },
+    { poNo: 'PO-2612-089', vendorId: 'VND-04', materialId: 'RM-BTU-DIA-0005', qtyOrder: 10, qtyReceived: 0, weightOrder: 1.0, dueDate: '2027-01-06', status: 'Menunggu' }
   ],
 
   spks: [
@@ -1487,6 +1571,86 @@ const getPrice = id => STATE.prices.find(p => p.materialId === id) || { basis: '
 const getLoc = id => STATE.locations.find(l => l.id === id) || { id, name: id, type: '-' };
 const getCust = id => STATE.customers.find(c => c.id === id) || { name: id, creditLimit: 0, termin: 0, currentAr: 0 };
 const getLot = no => STATE.lots.find(l => l.lotNo === no);
+const getVendor = id => STATE.vendors.find(v => v.id === id) || { id, name: id, contact: '-', supply: '-' };
+const getUser = id => STATE.users.find(u => u.id === id) || STATE.users[0];
+const getActiveUser = () => getUser(STATE.activeUserId);
+const actorLabel = () => {
+  const u = getActiveUser();
+  return `${u.name} (${u.role})`;
+};
+const escapeHtml = str => String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const getInitials = name => {
+  const parts = String(name || 'U').trim().split(/\s+/).filter(Boolean);
+  return parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+};
+function avatarTone(role) {
+  if (role === 'Pemilik Toko') return 'tone-gold';
+  if (role === 'Admin HO') return 'tone-primary';
+  if (role === 'Vendor') return 'tone-warning';
+  if (role === 'Pelanggan') return 'tone-info';
+  return 'tone-neutral';
+}
+function roleBadge(role) {
+  const cls = {
+    'Pemilik Toko': 'badge-gold',
+    'Admin HO': 'badge-primary',
+    'Vendor': 'badge-warning',
+    'Pelanggan': 'badge-info',
+    'Staf Gudang': 'badge-neutral',
+    'Staf Event': 'badge-neutral',
+    'Finance (AR)': 'badge-success'
+  }[role] || 'badge-neutral';
+  return `<span class="badge ${cls}">${escapeHtml(role)}</span>`;
+}
+function renderSidebarUser() {
+  const u = getActiveUser();
+  if (!u) return;
+  const av = document.getElementById('sidebarUserAvatar');
+  const nm = document.getElementById('sidebarUserName');
+  const rl = document.getElementById('sidebarUserRole');
+  if (av) av.textContent = getInitials(u.name);
+  if (nm) nm.textContent = u.name;
+  if (rl) rl.textContent = `${u.role} · ${u.locationId}`;
+}
+function openUserSwitcherModal() {
+  const active = getActiveUser();
+  openModal('Ganti Pengguna Aktif (Simulasi RBAC)', `
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="callout info">${ICONS.info}<div>Pengguna aktif tercatat otomatis pada setiap <strong>Approval SO</strong>, <strong>Mutasi STO</strong>, <strong>Goods Receipt/Issue</strong>, dan <strong>Penyesuaian Opname</strong>.</div></div>
+      <div class="user-picker-list">
+        ${STATE.users.filter(u => u.status === 'Aktif').map(u => `
+          <button type="button" class="user-picker-item ${u.id === active.id ? 'active' : ''}" onclick="switchActiveUser('${u.id}')">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0">
+              <span class="table-avatar ${avatarTone(u.role)}">${getInitials(u.name)}</span>
+              <div style="min-width:0">
+                <div style="font-weight:650;font-size:13px;color:var(--ink)">${escapeHtml(u.name)}</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(u.title)} · <span class="mono">${u.locationId}</span></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+              ${roleBadge(u.role)}
+              ${u.id === active.id ? `<span style="color:var(--success);font-weight:700;font-size:12px">✓</span>` : ''}
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `, `<button class="btn" onclick="closeModal();goMasterTab('users')">Kelola User & Peran</button><button class="btn btn-primary" onclick="closeModal()">Tutup</button>`, true);
+}
+function switchActiveUser(userId) {
+  const u = STATE.users.find(x => x.id === userId);
+  if (!u) return;
+  if (u.status !== 'Aktif') { toast(`Akun <strong>${escapeHtml(u.name)}</strong> sedang nonaktif.`, 'err'); return; }
+  STATE.activeUserId = u.id;
+  if (u.locationId && STATE.locations.some(l => l.id === u.locationId)) {
+    STATE.activeLocation = u.locationId;
+  }
+  renderSidebarUser();
+  renderTopbar();
+  renderCurrentView();
+  closeModal();
+  toast(`Aktif sebagai <strong>${escapeHtml(u.name)}</strong> (${escapeHtml(u.role)}) · Lokasi ${u.locationId}.`);
+}
 
 function calcItemPrice(item) {
   const p = getPrice(item.materialId);
@@ -1564,6 +1728,7 @@ const NAV_CONFIG = [
     { id: 'ppic', label: 'Analitik & Forecast PPIC', icon: 'chart', section: 'PPIC' }
   ]},
   { group: 'Konfigurasi', items: [
+    { id: 'users', label: 'Pengguna, Vendor & Peran', icon: 'users', section: 'Manajemen Akses', masterTab: 'users' },
     { id: 'master', label: 'Master Data & Aturan', icon: 'db', section: 'Master Data' }
   ]}
 ];
@@ -1577,15 +1742,23 @@ function getBadges() {
   };
 }
 
+function goMasterTab(tabId) {
+  STATE.masterTab = tabId;
+  go('master');
+}
+
 function renderNav() {
   const badges = getBadges();
   const nav = document.getElementById('navMenu');
+  const isUserTab = STATE.activeView === 'master' && ['users', 'customer', 'vendor'].includes(STATE.masterTab);
   nav.innerHTML = NAV_CONFIG.map(g => `
     <div class="nav-group">
       <div class="nav-group-label">${g.group}</div>
       ${g.items.map(it => {
         const bVal = it.badgeKey ? badges[it.badgeKey] : 0;
-        return `<button class="nav-item ${STATE.activeView === it.id ? 'active' : ''}" onclick="go('${it.id}')">
+        const isActive = it.id === 'users' ? isUserTab : (it.id === 'master' ? (STATE.activeView === 'master' && !isUserTab) : STATE.activeView === it.id);
+        const onClick = it.id === 'users' ? `goMasterTab('users')` : (it.id === 'master' ? `goMasterTab(isUserTabFallback())` : `go('${it.id}')`);
+        return `<button class="nav-item ${isActive ? 'active' : ''}" onclick="${onClick}">
           ${ICONS[it.icon]}
           <span>${it.label}</span>
           ${bVal > 0 ? `<span class="nav-badge ${it.badgeDanger ? 'danger' : ''}">${bVal}</span>` : ''}
@@ -1595,12 +1768,17 @@ function renderNav() {
   `).join('');
 }
 
+function isUserTabFallback() {
+  return ['users', 'customer', 'vendor'].includes(STATE.masterTab) ? 'material' : STATE.masterTab;
+}
+
 function renderTopbar() {
   const locSel = document.getElementById('activeLocationSelect');
   locSel.innerHTML = STATE.locations.map(l => `<option value="${l.id}" ${l.id === STATE.activeLocation ? 'selected' : ''}>${l.name}</option>`).join('');
   const goldPrc = STATE.prices.find(p => p.basis === 'gram');
   if (goldPrc) document.getElementById('goldRateTicker').textContent = fmtRp(goldPrc.harga) + '/g';
-  const meta = NAV_CONFIG.flatMap(g => g.items).find(i => i.id === STATE.activeView);
+  const isUserTab = STATE.activeView === 'master' && ['users', 'customer', 'vendor'].includes(STATE.masterTab);
+  const meta = NAV_CONFIG.flatMap(g => g.items).find(i => isUserTab ? i.id === 'users' : i.id === STATE.activeView);
   if (meta) {
     document.getElementById('crumbSection').textContent = meta.section;
     document.getElementById('topbarTitle').textContent = meta.label;
@@ -1829,10 +2007,10 @@ function renderDashboard() {
 
 function statusBadge(st) {
   const m = {
-    'Selesai': 'badge-success', 'Lunas': 'badge-success', 'Tersedia': 'badge-success', 'Sesuai': 'badge-success', 'Diterima': 'badge-success', 'Disetujui': 'badge-success',
+    'Selesai': 'badge-success', 'Lunas': 'badge-success', 'Tersedia': 'badge-success', 'Sesuai': 'badge-success', 'Diterima': 'badge-success', 'Disetujui': 'badge-success', 'Aktif': 'badge-success',
     'Menunggu Approval': 'badge-warning', 'Parsial': 'badge-warning', 'Sebagian': 'badge-warning', 'Belum Lunas': 'badge-warning', 'Menunggu': 'badge-warning', 'Berjalan': 'badge-info',
     'Dalam Perjalanan': 'badge-info',
-    'Overdue': 'badge-danger', 'Selisih': 'badge-danger', 'Ditolak': 'badge-danger', 'Terjual': 'badge-neutral'
+    'Overdue': 'badge-danger', 'Selisih': 'badge-danger', 'Ditolak': 'badge-danger', 'Terjual': 'badge-neutral', 'Nonaktif': 'badge-neutral'
   };
   return `<span class="badge ${m[st] || 'badge-neutral'}"><span class="badge-dot"></span>${st}</span>`;
 }
@@ -2119,7 +2297,7 @@ function checkoutPOS() {
     STATE.movements.push({
       id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: c.serialNo,
       type: 'Goods Issue (Jual)', docNo: soNo, from: STATE.activeLocation, to: cust.id,
-      weight: c.grossWeight, time: nowStamp(), actor: 'Auto-SD'
+      weight: c.grossWeight, time: nowStamp(), actor: actorLabel()
     });
   });
   const isCash = cust.termin === 0;
@@ -2173,7 +2351,7 @@ function quickCreateSTO(serialNo, fromLoc, toLoc) {
     id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo,
     type: 'Kirim STO', docNo: stoNo, from: fromLoc, to: toLoc,
     weight: (STATE.serialItems.find(s => s.serialNo === serialNo) || {}).grossWeight || 0,
-    time: nowStamp(), actor: 'User ATP'
+    time: nowStamp(), actor: actorLabel()
   });
   renderNav();
   toast(`STO <strong>${stoNo}</strong> berhasil dibuat (${fromLoc} → ${toLoc}) untuk serial <strong>${serialNo}</strong>.`);
@@ -2202,28 +2380,33 @@ function renderOrders() {
     <div class="card">
       <div class="table-wrap">
         <table class="tbl">
-          <thead><tr><th>No. SO</th><th>Tanggal</th><th>Lokasi</th><th>Pelanggan</th><th>Item (Serial)</th><th class="r">Diskon</th><th class="r">Total</th><th>Status</th><th>Aksi</th></tr></thead>
+          <thead><tr><th>No. SO & Tanggal</th><th>Lokasi</th><th>Pelanggan</th><th>Item (Serial)</th><th class="r">Total</th><th>Status</th><th class="r">Aksi</th></tr></thead>
           <tbody>
             ${list.length ? list.map(o => `
               <tr>
-                <td><span class="mono" style="font-weight:650">${o.soNo}</span>${o.reason ? `<div style="font-size:11px;color:var(--warning);margin-top:2px">${o.reason}</div>` : ''}</td>
-                <td class="mono" style="font-size:11.5px;color:var(--ink-muted)">${o.date}</td>
-                <td><span class="badge badge-neutral">${o.locationId}</span></td>
-                <td>${getCust(o.customerId).name}</td>
-                <td>${o.items.map(i => `<span class="fr-chip" style="margin-right:3px">${i.serialNo}</span>`).join('')}</td>
-                <td class="r mono">${o.discountPct}%</td>
-                <td class="r mono" style="font-weight:650">${fmtRp(o.total)}</td>
-                <td>${statusBadge(o.status)}</td>
                 <td>
+                  <div class="mono" style="font-weight:650;white-space:nowrap">${o.soNo}</div>
+                  <div class="mono" style="font-size:11px;color:var(--ink-muted);white-space:nowrap">${o.date}</div>
+                  ${o.reason ? `<div style="font-size:10.5px;color:var(--warning);margin-top:2px;max-width:185px">${o.reason}</div>` : ''}
+                </td>
+                <td style="white-space:nowrap"><span class="badge badge-neutral">${o.locationId}</span></td>
+                <td>${getCust(o.customerId).name}</td>
+                <td><div style="display:flex;flex-wrap:wrap;gap:3px;max-width:120px">${o.items.map(i => `<span class="fr-chip" style="white-space:nowrap">${i.serialNo}</span>`).join('')}</div></td>
+                <td class="r" style="white-space:nowrap">
+                  <div class="mono" style="font-weight:650">${fmtRp(o.total)}</div>
+                  ${o.discountPct > 0 ? `<div class="mono" style="font-size:10.5px;color:var(--warning)">Diskon ${o.discountPct}%</div>` : `<div style="font-size:10.5px;color:var(--ink-muted)">Tanpa diskon</div>`}
+                </td>
+                <td style="white-space:nowrap">${statusBadge(o.status)}</td>
+                <td class="r">
                   ${o.status === 'Menunggu Approval' ? `
-                    <div style="display:flex;gap:6px">
+                    <div style="display:inline-flex;gap:5px;white-space:nowrap">
                       <button class="btn btn-xs btn-success" onclick="decideSO('${o.soNo}', true)">Setujui</button>
                       <button class="btn btn-xs btn-danger" onclick="decideSO('${o.soNo}', false)">Tolak</button>
                     </div>
-                  ` : `<span style="font-size:11.5px;color:var(--ink-muted)">${o.approvedBy || '-'}</span>`}
+                  ` : `<span style="font-size:11px;color:var(--ink-muted);display:inline-block;max-width:150px">${escapeHtml(o.approvedBy || '-')}</span>`}
                 </td>
               </tr>
-            `).join('') : `<tr><td colspan="9" class="empty-state">Tidak ada Sales Order pada filter ini.</td></tr>`}
+            `).join('') : `<tr><td colspan="7" class="empty-state">Tidak ada Sales Order pada filter ini.</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -2236,22 +2419,22 @@ function decideSO(soNo, approve) {
   if (!so) return;
   if (approve) {
     so.status = 'Selesai';
-    so.approvedBy = 'Manajer Penjualan';
+    so.approvedBy = actorLabel();
     so.items.forEach(i => {
       const s = STATE.serialItems.find(x => x.serialNo === i.serialNo);
       if (s) s.status = 'Terjual';
-      STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: i.serialNo, type: 'Goods Issue (Approved)', docNo: so.soNo, from: so.locationId, to: so.customerId, weight: s ? s.grossWeight : 0, time: nowStamp(), actor: 'Manajer' });
+      STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: i.serialNo, type: 'Goods Issue (Approved)', docNo: so.soNo, from: so.locationId, to: so.customerId, weight: s ? s.grossWeight : 0, time: nowStamp(), actor: actorLabel() });
     });
     const billingNo = `INV-2612-${++STATE.billingCounter}`;
     const cust = getCust(so.customerId);
     const due = new Date(Date.now() + cust.termin * 86400000).toISOString().slice(0, 10);
     STATE.billings.push({ billingNo, soNo: so.soNo, customerId: cust.id, date: new Date().toISOString().slice(0, 10), dueDate: due, total: so.total, paid: cust.termin === 0 ? so.total : 0, status: cust.termin === 0 ? 'Lunas' : 'Belum Lunas' });
     if (cust.termin > 0) cust.currentAr += so.total;
-    toast(`SO <strong>${soNo}</strong> disetujui. Billing <strong>${billingNo}</strong> & AR otomatis terbentuk.`);
+    toast(`SO <strong>${soNo}</strong> disetujui oleh <strong>${escapeHtml(actorLabel())}</strong>. Billing <strong>${billingNo}</strong> & AR otomatis terbentuk.`);
   } else {
     so.status = 'Ditolak';
-    so.approvedBy = 'Ditolak Manajer';
-    toast(`SO <strong>${soNo}</strong> ditolak; stok serial dilepas kembali.`, 'err');
+    so.approvedBy = `Ditolak · ${actorLabel()}`;
+    toast(`SO <strong>${soNo}</strong> ditolak oleh <strong>${escapeHtml(actorLabel())}</strong>; stok serial dilepas kembali.`, 'err');
   }
   renderNav();
   renderOrders();
@@ -2337,7 +2520,7 @@ function confirmReceiveSTO(stoNo) {
     const item = STATE.serialItems.find(i => i.serialNo === s.serialNo);
     if (item) {
       item.locationId = t.toLoc;
-      STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: s.serialNo, type: 'Terima STO', docNo: stoNo, from: t.fromLoc, to: t.toLoc, weight: item.grossWeight, time: nowStamp(), actor: 'Petugas Tujuan' });
+      STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: s.serialNo, type: 'Terima STO', docNo: stoNo, from: t.fromLoc, to: t.toLoc, weight: item.grossWeight, time: nowStamp(), actor: actorLabel() });
     }
   });
   renderNav();
@@ -2428,7 +2611,7 @@ function submitPay(billingNo) {
    ===================================================================== */
 function renderGR() {
   const refOptions = [
-    ...STATE.purchaseOrders.filter(p => p.qtyReceived < p.qtyOrder).map(p => ({ key: `PO:${p.poNo}`, label: `[PO] ${p.poNo} — ${getMat(p.materialId).name} (Sisa: ${p.qtyOrder - p.qtyReceived})` })),
+    ...STATE.purchaseOrders.filter(p => p.qtyReceived < p.qtyOrder).map(p => ({ key: `PO:${p.poNo}`, label: `[PO] ${p.poNo} — ${getMat(p.materialId).name} · ${getVendor(p.vendorId).name} (Sisa: ${p.qtyOrder - p.qtyReceived})` })),
     ...STATE.spks.filter(s => s.qtyReceived < s.qtyTarget).map(s => ({ key: `SPK:${s.spkNo}`, label: `[SPK] ${s.spkNo} — ${getMat(s.materialId).name} (Sisa: ${s.qtyTarget - s.qtyReceived})` }))
   ];
   const nextLot = `LOT-${todayCode()}-0${STATE.lotCounter}`;
@@ -2536,7 +2719,7 @@ function submitGR() {
     const seq = String(++STATE.serialCounter[mat.type]).padStart(6, '0');
     const serialNo = `${mat.type}26-${seq}`;
     STATE.serialItems.unshift({ serialNo, lotNo, materialId: matId, locationId: locId, grossWeight: gross, carat, status: 'Tersedia' });
-    STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo, type: `GR dari ${sourceType}`, docNo: grNo, from: sourceNo, to: locId, weight: gross, time: nowStamp(), actor: 'Auto-MM' });
+    STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo, type: `GR dari ${sourceType}`, docNo: grNo, from: sourceNo, to: locId, weight: gross, time: nowStamp(), actor: actorLabel() });
     newSerials.push(serialNo);
   }
   renderGR();
@@ -2616,7 +2799,7 @@ function issueToSPK(rsvId, serialNo) {
   r.qtyIssued += 1;
   r.status = r.qtyIssued >= r.qtyNeed ? 'Selesai' : 'Sebagian';
   s.status = 'Terpakai SPK';
-  STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: s.serialNo, type: 'GI ke SPK', docNo: r.spkNo, from: s.locationId, to: r.spkNo, weight: s.grossWeight, time: nowStamp(), actor: 'Scanner Gudang' });
+  STATE.movements.push({ id: `MOV-${Math.floor(900 + Math.random() * 999)}`, serialNo: s.serialNo, type: 'GI ke SPK', docNo: r.spkNo, from: s.locationId, to: r.spkNo, weight: s.grossWeight, time: nowStamp(), actor: actorLabel() });
   renderGI();
   toast(`Material <strong>${serialNo}</strong> berhasil dikeluarkan ke <strong>${r.spkNo}</strong> via scan.`);
 }
@@ -2764,7 +2947,7 @@ function approveOpname(id) {
   const item = STATE.serialItems.find(s => s.serialNo === o.serialNo);
   if (item) item.grossWeight = o.physWeight;
   o.status = 'Sesuai';
-  o.note = 'Disesuaikan & disetujui Kepala Gudang';
+  o.note = `Disesuaikan & disetujui ${actorLabel()}`;
   renderNav();
   renderOpname();
   toast(`Penyesuaian stok <strong>${o.serialNo}</strong> disetujui & dicatat ke audit log.`);
@@ -2877,21 +3060,23 @@ function renderPPIC() {
       </div>
     </div>
 
-    <div class="grid-2">
+    <div style="display:grid;grid-template-columns:1fr;gap:16px">
       <div class="card">
         <div class="card-header"><h2 class="card-title">Pemenuhan Purchase Order (FR-23)</h2></div>
         <div class="table-wrap">
           <table class="tbl">
-            <thead><tr><th>No. PO</th><th>Material</th><th class="r">Pesan / Terima</th><th>Tenggat</th><th>Status</th></tr></thead>
+            <thead><tr><th>No. PO</th><th>Vendor</th><th>Material</th><th class="r">Pesan / Terima</th><th>Tenggat</th><th>Status</th></tr></thead>
             <tbody>
               ${STATE.purchaseOrders.map(p => {
                 const pct = Math.round((p.qtyReceived / p.qtyOrder) * 100);
+                const v = getVendor(p.vendorId);
                 return `<tr>
-                  <td class="mono" style="font-weight:650">${p.poNo}</td>
+                  <td class="mono" style="font-weight:650;white-space:nowrap">${p.poNo}</td>
+                  <td><div style="font-weight:600">${escapeHtml(v.name)}</div>${v.company ? `<div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(v.company)}</div>` : ''}</td>
                   <td>${getMat(p.materialId).name}<div class="progress" style="margin-top:5px"><span class="${pct===100?'success':'gold'}" style="width:${pct}%"></span></div></td>
-                  <td class="r mono">${p.qtyReceived} / ${p.qtyOrder} pcs</td>
-                  <td class="mono" style="font-size:12px">${p.dueDate}</td>
-                  <td>${statusBadge(p.status)}</td>
+                  <td class="r mono" style="white-space:nowrap">${p.qtyReceived} / ${p.qtyOrder} pcs</td>
+                  <td class="mono" style="font-size:12px;white-space:nowrap">${p.dueDate}</td>
+                  <td style="white-space:nowrap">${statusBadge(p.status)}</td>
                 </tr>`;
               }).join('')}
             </tbody>
@@ -2908,11 +3093,11 @@ function renderPPIC() {
               ${STATE.spks.map(s => {
                 const pct = Math.round((s.qtyReceived / s.qtyTarget) * 100);
                 return `<tr>
-                  <td class="mono" style="font-weight:650">${s.spkNo}</td>
+                  <td class="mono" style="font-weight:650;white-space:nowrap">${s.spkNo}</td>
                   <td>${getMat(s.materialId).name}</td>
                   <td style="font-size:12px;color:var(--ink-secondary)">${s.stage}</td>
-                  <td class="r mono">${s.qtyReceived}/${s.qtyTarget} (${pct}%)</td>
-                  <td>${statusBadge(s.status)}</td>
+                  <td class="r mono" style="white-space:nowrap">${s.qtyReceived}/${s.qtyTarget} (${pct}%)</td>
+                  <td style="white-space:nowrap">${statusBadge(s.status)}</td>
                 </tr>`;
               }).join('')}
             </tbody>
@@ -2950,16 +3135,92 @@ function renderPPIC() {
    VIEW 12: MASTER DATA & ATURAN BISNIS (FR-01..03, FR-11..13, Tabel VI.5)
    ===================================================================== */
 function renderMaster() {
-  const tabs = [
+  const isUserTab = ['users', 'customer', 'vendor'].includes(STATE.masterTab);
+  const tabs = isUserTab ? [
+    { id: 'users', label: `Pengguna & Peran (${STATE.users.length})` },
+    { id: 'customer', label: `Master Pelanggan (${STATE.customers.length})` },
+    { id: 'vendor', label: `Master Vendor (${STATE.vendors.length})` }
+  ] : [
     { id: 'material', label: 'Master Material & Dual UOM (FR-11..13)' },
     { id: 'price', label: 'Master Harga (FR-02)' },
-    { id: 'customer', label: 'Master Pelanggan (FR-01)' },
     { id: 'location', label: 'Master Lokasi (FR-03)' },
     { id: 'rules', label: 'Aturan Bisnis & Kepatuhan BP' }
   ];
 
+  let headerAction = '';
   let body = '';
-  if (STATE.masterTab === 'material') {
+  let topExtra = '';
+
+  if (STATE.masterTab === 'users') {
+    const internalRoles = ['Admin HO', 'Staf Gudang', 'Staf Event', 'Finance (AR)'];
+    const totalUsers = STATE.users.length;
+    const ownerCount = STATE.users.filter(u => u.role === 'Pemilik Toko').length;
+    const vendorCount = STATE.users.filter(u => u.role === 'Vendor').length;
+    const custCount = STATE.users.filter(u => u.role === 'Pelanggan').length;
+    const staffCount = STATE.users.filter(u => internalRoles.includes(u.role)).length;
+
+    const filterOpts = [
+      { id: 'ALL', label: `Semua (${totalUsers})` },
+      { id: 'Pemilik Toko', label: `Pemilik Toko (${ownerCount})` },
+      { id: 'Vendor', label: `Vendor (${vendorCount})` },
+      { id: 'Pelanggan', label: `Pelanggan (${custCount})` },
+      { id: 'INTERNAL', label: `Staf Internal (${staffCount})` }
+    ];
+
+    const filteredUsers = STATE.users.filter(u => {
+      if (STATE.userFilterRole === 'ALL') return true;
+      if (STATE.userFilterRole === 'INTERNAL') return internalRoles.includes(u.role);
+      return u.role === STATE.userFilterRole;
+    });
+
+    headerAction = `<div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="openUserSwitcherModal()">${ICONS.users}<span>Ganti Akun Aktif</span></button>
+      <button class="btn btn-primary" onclick="openAddUserModal()">${ICONS.plus}<span>Tambah User Baru</span></button>
+    </div>`;
+
+    topExtra = `
+      <div class="grid-4" style="margin-bottom:16px">
+        <div class="kpi"><div class="kpi-label">Total Akun Terdaftar</div><div class="kpi-value">${totalUsers}</div><div class="kpi-meta">${STATE.users.filter(u => u.status === 'Aktif').length} akun aktif</div></div>
+        <div class="kpi"><div class="kpi-label">Pemilik Toko</div><div class="kpi-value">${ownerCount}</div><div class="kpi-meta">Persetujuan eksekutif</div></div>
+        <div class="kpi"><div class="kpi-label">Vendor / Pemasok</div><div class="kpi-value">${vendorCount}</div><div class="kpi-meta">${STATE.vendors.length} mitra master vendor</div></div>
+        <div class="kpi"><div class="kpi-label">Pelanggan</div><div class="kpi-value">${custCount}</div><div class="kpi-meta">${STATE.customers.length} pelanggan master (FR-01)</div></div>
+      </div>
+      <div class="tabs" style="margin-bottom:12px">
+        ${filterOpts.map(f => `<button class="tab-btn ${STATE.userFilterRole === f.id ? 'active' : ''}" onclick="STATE.userFilterRole='${f.id}';renderMaster()">${f.label}</button>`).join('')}
+      </div>
+    `;
+
+    body = `<div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Pengguna</th><th>Peran & Hak Akses</th><th>Lokasi</th><th>Kontak</th><th>Status</th><th class="r">Aksi</th></tr></thead>
+      <tbody>${filteredUsers.length ? filteredUsers.map(u => {
+        const isCurrent = u.id === STATE.activeUserId;
+        return `<tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="table-avatar ${avatarTone(u.role)}">${getInitials(u.name)}</span>
+              <div>
+                <div style="font-weight:650;color:var(--ink);white-space:nowrap">${escapeHtml(u.name)}${isCurrent ? ' <span class="fr-chip" style="margin-left:4px">Aktif</span>' : ''}</div>
+                <div style="font-size:11px;color:var(--ink-muted)"><span class="mono">${u.id}</span> · ${escapeHtml(u.title || u.role)}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div>${roleBadge(u.role)}</div>
+            <div style="font-size:11px;color:var(--ink-muted);margin-top:3px;max-width:210px">${escapeHtml(u.scope || '-')}</div>
+          </td>
+          <td><span class="badge badge-neutral">${u.locationId}</span></td>
+          <td style="font-size:12px;white-space:nowrap"><div class="mono">${escapeHtml(u.phone || '-')}</div><div style="color:var(--ink-muted);font-size:11px">${escapeHtml(u.email || '-')}</div></td>
+          <td style="white-space:nowrap">${statusBadge(u.status)}</td>
+          <td class="r" style="white-space:nowrap">
+            <div style="display:inline-flex;gap:6px">
+              ${!isCurrent && u.status === 'Aktif' ? `<button class="btn btn-xs btn-gold" onclick="switchActiveUser('${u.id}')">Pakai</button>` : ''}
+              <button class="btn btn-xs" onclick="toggleUserStatus('${u.id}')">${u.status === 'Aktif' ? 'Nonaktif' : 'Aktifkan'}</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="6" class="empty-state">Tidak ada pengguna pada kategori peran ini.</td></tr>`}</tbody>
+    </table></div>`;
+  } else if (STATE.masterTab === 'material') {
     body = `<div class="table-wrap"><table class="tbl">
       <thead><tr><th>Kode Item (Baku)</th><th>Nama Produk</th><th>Tipe</th><th>Kadar</th><th>UOM Dasar / Alternatif</th><th>Faktor Konversi</th></tr></thead>
       <tbody>${STATE.materials.map(m => `<tr>
@@ -2986,29 +3247,57 @@ function renderMaster() {
       </tr>`).join('')}</tbody>
     </table></div>`;
   } else if (STATE.masterTab === 'customer') {
+    headerAction = `<button class="btn btn-primary" onclick="openAddCustomerModal()">${ICONS.plus}<span>Tambah Pelanggan</span></button>`;
     body = `<div class="table-wrap"><table class="tbl">
       <thead><tr><th>Kode</th><th>Nama Pelanggan</th><th>Tipe</th><th>Kontak</th><th class="r">Batas Kredit</th><th class="r">AR Berjalan</th><th>Termin</th></tr></thead>
       <tbody>${STATE.customers.map(c => `<tr>
         <td class="mono" style="font-weight:650">${c.id}</td>
-        <td><strong>${c.name}</strong></td>
-        <td><span class="badge badge-neutral">${c.type}</span></td>
-        <td class="mono">${c.phone}</td>
+        <td><div style="display:flex;align-items:center;gap:9px"><span class="table-avatar tone-info">${getInitials(c.name)}</span><strong>${escapeHtml(c.name)}</strong></div></td>
+        <td><span class="badge ${c.type.includes('Pemilik') ? 'badge-gold' : c.type.includes('VIP') ? 'badge-primary' : 'badge-neutral'}">${escapeHtml(c.type)}</span></td>
+        <td class="mono">${escapeHtml(c.phone)}</td>
         <td class="r mono">${fmtRp(c.creditLimit)}</td>
         <td class="r mono" style="font-weight:650;color:${c.currentAr > c.creditLimit*0.75 ? 'var(--warning)' : 'inherit'}">${fmtRp(c.currentAr)}</td>
         <td>${c.termin} hari</td>
       </tr>`).join('')}</tbody>
     </table></div>`;
+  } else if (STATE.masterTab === 'vendor') {
+    headerAction = `<button class="btn btn-primary" onclick="openAddVendorModal()">${ICONS.plus}<span>Tambah Vendor</span></button>`;
+    body = `<div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Kode</th><th>Nama Vendor / PIC</th><th>Kategori Pasokan</th><th>Kontak</th><th class="r">Total PO</th><th>Status</th></tr></thead>
+      <tbody>${STATE.vendors.map(v => {
+        const poCnt = STATE.purchaseOrders.filter(p => p.vendorId === v.id).length;
+        return `<tr>
+          <td class="mono" style="font-weight:650">${v.id}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:9px">
+              <span class="table-avatar tone-warning">${getInitials(v.name)}</span>
+              <div>
+                <div style="font-weight:650">${escapeHtml(v.name)}</div>
+                ${v.company ? `<div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(v.company)}</div>` : ''}
+              </div>
+            </div>
+          </td>
+          <td>${escapeHtml(v.supply)}</td>
+          <td class="mono">${escapeHtml(v.contact)}</td>
+          <td class="r mono" style="font-weight:650">${poCnt} PO</td>
+          <td>${statusBadge('Aktif')}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>`;
   } else if (STATE.masterTab === 'location') {
     body = `<div class="table-wrap"><table class="tbl">
-      <thead><tr><th>Kode</th><th>Nama Lokasi</th><th>Tipe</th><th>Kota</th><th>Pengguna Aktif</th><th>Status</th></tr></thead>
-      <tbody>${STATE.locations.map(l => `<tr>
-        <td class="mono" style="font-weight:700">${l.id}</td>
-        <td><strong>${l.name}</strong></td>
-        <td><span class="badge badge-gold">${l.type}</span></td>
-        <td>${l.city}</td>
-        <td class="mono">${l.users} user</td>
-        <td>${statusBadge('Selesai').replace('Selesai','Aktif')}</td>
-      </tr>`).join('')}</tbody>
+      <thead><tr><th>Kode</th><th>Nama Lokasi</th><th>Tipe</th><th>Kota</th><th>Pengguna Terdaftar</th><th>Status</th></tr></thead>
+      <tbody>${STATE.locations.map(l => {
+        const assigned = STATE.users.filter(u => u.locationId === l.id).length;
+        return `<tr>
+          <td class="mono" style="font-weight:700">${l.id}</td>
+          <td><strong>${l.name}</strong></td>
+          <td><span class="badge badge-gold">${l.type}</span></td>
+          <td>${l.city}</td>
+          <td class="mono">${assigned} akun aktif</td>
+          <td>${statusBadge('Aktif')}</td>
+        </tr>`;
+      }).join('')}</tbody>
     </table></div>`;
   } else {
     body = `
@@ -3026,15 +3315,190 @@ function renderMaster() {
   document.getElementById('view-master').innerHTML = `
     <div class="view-header">
       <div>
-        <h1>Master Data & Aturan Bisnis</h1>
-        <p>Terkendali oleh Head Office (HO) sebagai acuan tunggal bagi seluruh cabang, event, gudang, dan produksi.</p>
+        <h1>${isUserTab ? 'Manajemen Pengguna, Pelanggan & Vendor' : 'Master Data & Aturan Bisnis'}</h1>
+        <p>${isUserTab
+          ? 'Kelola akun pengguna internal (Pemilik Toko, Admin HO, Staf Gudang, Event, Finance) serta mitra eksternal (Pelanggan & Vendor) secara terpusat.'
+          : 'Terkendali oleh Head Office (HO) sebagai acuan tunggal bagi seluruh cabang, event, gudang, dan produksi.'}</p>
       </div>
+      ${headerAction}
     </div>
     <div class="tabs">
-      ${tabs.map(t => `<button class="tab-btn ${STATE.masterTab === t.id ? 'active' : ''}" onclick="STATE.masterTab='${t.id}';renderMaster()">${t.label}</button>`).join('')}
+      ${tabs.map(t => `<button class="tab-btn ${STATE.masterTab === t.id ? 'active' : ''}" onclick="STATE.masterTab='${t.id}';renderNav();renderTopbar();renderMaster()">${t.label}</button>`).join('')}
     </div>
+    ${topExtra}
     <div class="card">${body}</div>
   `;
+}
+
+function toggleUserStatus(userId) {
+  const u = STATE.users.find(x => x.id === userId);
+  if (!u) return;
+  if (u.id === STATE.activeUserId && u.status === 'Aktif') {
+    toast('Tidak bisa menonaktifkan akun yang sedang digunakan. Ganti akun aktif terlebih dahulu.', 'err');
+    return;
+  }
+  u.status = u.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+  renderMaster();
+  toast(`Status akun <strong>${escapeHtml(u.name)}</strong> diubah menjadi <strong>${u.status}</strong>.`);
+}
+
+function openAddUserModal() {
+  openModal('Tambah Pengguna Baru (RBAC)', `
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="form-grid">
+        <div class="field"><label>Nama Lengkap</label><input id="nuName" type="text" class="input" placeholder="cth. Andi Wijaya"></div>
+        <div class="field">
+          <label>Peran / Role</label>
+          <select id="nuRole" class="select">
+            <option value="Pemilik Toko">Pemilik Toko</option>
+            <option value="Pelanggan">Pelanggan</option>
+            <option value="Vendor">Vendor</option>
+            <option value="Admin HO">Admin HO</option>
+            <option value="Staf Gudang">Staf Gudang</option>
+            <option value="Staf Event">Staf Event</option>
+            <option value="Finance (AR)">Finance (AR)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Jabatan / Keterangan</label><input id="nuTitle" type="text" class="input" placeholder="cth. Kasir Cabang / Mitra"></div>
+        <div class="field">
+          <label>Lokasi Penugasan</label>
+          <select id="nuLoc" class="select">${STATE.locations.map(l => `<option value="${l.id}">${l.name}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Email</label><input id="nuEmail" type="email" class="input" placeholder="nama@domain.id"></div>
+        <div class="field"><label>No. Telepon / WhatsApp</label><input id="nuPhone" type="text" class="input mono" placeholder="0812-xxxx-xxxx"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);cursor:pointer">
+        <input id="nuSyncMaster" type="checkbox" checked>
+        <span>Jika peran <strong>Pelanggan</strong> / <strong>Vendor</strong>, daftarkan otomatis ke Master terkait</span>
+      </label>
+    </div>
+  `, `<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="submitAddUser()">Simpan User</button>`);
+}
+
+function submitAddUser() {
+  const name = (document.getElementById('nuName').value || '').trim();
+  const role = document.getElementById('nuRole').value;
+  const title = (document.getElementById('nuTitle').value || '').trim() || role;
+  const locationId = document.getElementById('nuLoc').value;
+  const email = (document.getElementById('nuEmail').value || '').trim() || '-';
+  const phone = (document.getElementById('nuPhone').value || '').trim() || '-';
+  const syncMaster = document.getElementById('nuSyncMaster').checked;
+  if (!name) { toast('Nama lengkap wajib diisi.', 'err'); return; }
+
+  const scopeMap = {
+    'Pemilik Toko': 'Semua Modul, Approval Diskon/Kredit, Harga & Opname',
+    'Admin HO': 'Konfigurasi, Master Data & Semua Modul',
+    'Vendor': 'Portal Vendor, Monitoring PO & Pengiriman GR',
+    'Pelanggan': 'Riwayat SO, Tagihan & Sertifikat Serial',
+    'Staf Gudang': 'GR, GI ke SPK, Mutasi STO & Opname',
+    'Staf Event': 'POS Event & Scan Terima STO',
+    'Finance (AR)': 'Billing, Clearing AR, Penagihan & Audit'
+  };
+
+  let refId = undefined;
+  if (syncMaster && role === 'Pelanggan') {
+    refId = `CUST-${String(STATE.custCounter++).padStart(3, '0')}`;
+    STATE.customers.push({ id: refId, name, type: 'Retail VIP', phone, creditLimit: 50000000, termin: 0, currentAr: 0 });
+  } else if (syncMaster && role === 'Vendor') {
+    refId = `VND-${String(STATE.vendorCounter++).padStart(2, '0')}`;
+    STATE.vendors.push({ id: refId, name, contact: phone, supply: title });
+  }
+
+  const id = `USR-${String(STATE.userCounter++).padStart(3, '0')}`;
+  STATE.users.unshift({ id, name, role, title, locationId, email, phone, status: 'Aktif', scope: scopeMap[role] || role, refId });
+  closeModal();
+  renderMaster();
+  toast(`User <strong>${escapeHtml(name)}</strong> (${escapeHtml(role)}) berhasil ditambahkan${refId ? ` & disinkronkan ke <strong>${refId}</strong>` : ''}.`);
+}
+
+function openAddCustomerModal() {
+  openModal('Tambah Pelanggan Baru (FR-01)', `
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="form-grid">
+        <div class="field"><label>Nama Pelanggan</label><input id="ncName" type="text" class="input" placeholder="cth. Butik Emas Kencana"></div>
+        <div class="field">
+          <label>Tipe Pelanggan</label>
+          <select id="ncType" class="select">
+            <option value="Retail VIP">Retail VIP</option>
+            <option value="Retail Walk-In">Retail Walk-In</option>
+            <option value="Reseller / Grosir">Reseller / Grosir</option>
+            <option value="Pemilik Toko / Mitra">Pemilik Toko / Mitra</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field"><label>No. Telepon</label><input id="ncPhone" type="text" class="input mono" placeholder="0812-xxxx-xxxx"></div>
+        <div class="field"><label>Batas Kredit (Rp)</label><input id="ncLimit" type="number" class="input mono" value="50000000"></div>
+        <div class="field"><label>Termin (hari)</label><input id="ncTermin" type="number" class="input mono" value="0"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);cursor:pointer">
+        <input id="ncCreateUser" type="checkbox" checked>
+        <span>Buat sekalian akun login portal <strong>Pelanggan</strong></span>
+      </label>
+    </div>
+  `, `<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="submitAddCustomer()">Simpan Pelanggan</button>`);
+}
+
+function submitAddCustomer() {
+  const name = (document.getElementById('ncName').value || '').trim();
+  const type = document.getElementById('ncType').value;
+  const phone = (document.getElementById('ncPhone').value || '').trim() || '-';
+  const creditLimit = Math.max(0, Number(document.getElementById('ncLimit').value) || 0);
+  const termin = Math.max(0, parseInt(document.getElementById('ncTermin').value, 10) || 0);
+  const createUser = document.getElementById('ncCreateUser').checked;
+  if (!name) { toast('Nama pelanggan wajib diisi.', 'err'); return; }
+
+  const id = `CUST-${String(STATE.custCounter++).padStart(3, '0')}`;
+  STATE.customers.push({ id, name, type, phone, creditLimit, termin, currentAr: 0 });
+  if (createUser) {
+    const uid = `USR-${String(STATE.userCounter++).padStart(3, '0')}`;
+    STATE.users.unshift({ id: uid, name, role: 'Pelanggan', title: `Pelanggan ${type}`, locationId: STATE.activeLocation, email: '-', phone, status: 'Aktif', scope: 'Riwayat SO, Tagihan & Sertifikat Serial', refId: id });
+  }
+  closeModal();
+  renderMaster();
+  toast(`Pelanggan <strong>${escapeHtml(name)}</strong> (${id}) berhasil ditambahkan & langsung tersedia di POS.`);
+}
+
+function openAddVendorModal() {
+  openModal('Tambah Vendor / Pemasok Baru', `
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="form-grid">
+        <div class="field"><label>Nama Vendor / PIC</label><input id="nvName" type="text" class="input" placeholder="cth. PT Permata Nusantara"></div>
+        <div class="field"><label>Nama Usaha / Perusahaan (opsional)</label><input id="nvCompany" type="text" class="input" placeholder="cth. CV Emas Jaya"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Kategori Pasokan</label><input id="nvSupply" type="text" class="input" placeholder="cth. Emas Murni 999 / Berlian"></div>
+        <div class="field"><label>Kontak / Telepon</label><input id="nvContact" type="text" class="input mono" placeholder="0812-xxxx-xxxx"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);cursor:pointer">
+        <input id="nvCreateUser" type="checkbox" checked>
+        <span>Buat sekalian akun login portal <strong>Vendor</strong></span>
+      </label>
+    </div>
+  `, `<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="submitAddVendor()">Simpan Vendor</button>`);
+}
+
+function submitAddVendor() {
+  const name = (document.getElementById('nvName').value || '').trim();
+  const company = (document.getElementById('nvCompany').value || '').trim();
+  const supply = (document.getElementById('nvSupply').value || '').trim() || 'Umum';
+  const contact = (document.getElementById('nvContact').value || '').trim() || '-';
+  const createUser = document.getElementById('nvCreateUser').checked;
+  if (!name) { toast('Nama vendor wajib diisi.', 'err'); return; }
+
+  const id = `VND-${String(STATE.vendorCounter++).padStart(2, '0')}`;
+  STATE.vendors.push({ id, name, company: company || undefined, contact, supply });
+  if (createUser) {
+    const uid = `USR-${String(STATE.userCounter++).padStart(3, '0')}`;
+    STATE.users.unshift({ id: uid, name, role: 'Vendor', title: company ? `Mitra Pemasok · ${company}` : 'Mitra Pemasok', locationId: 'GDG-01', email: '-', phone: contact, status: 'Aktif', scope: 'Portal Vendor, Monitoring PO & Pengiriman GR', refId: id });
+  }
+  closeModal();
+  renderMaster();
+  toast(`Vendor <strong>${escapeHtml(name)}</strong> (${id}) berhasil ditambahkan.`);
 }
 
 function openEditPriceModal(id) {
@@ -3064,6 +3528,7 @@ function saveRules() {
 /* =====================================================================
    BOOTSTRAP
    ===================================================================== */
+renderSidebarUser();
 renderNav();
 renderTopbar();
 renderDashboard();
